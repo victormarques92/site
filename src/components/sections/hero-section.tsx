@@ -1,6 +1,7 @@
 import { Container } from '@/components/ui/container';
 import { heroStats } from '@/data/content';
 import { siteConfig } from '@/data/site-config';
+import { assetPath } from '@/lib/paths';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import Image from 'next/image';
 
@@ -78,7 +79,7 @@ export function HeroSection() {
             <div className="flex h-full flex-col items-center justify-center text-center">
               <div className="relative h-52 w-52 overflow-hidden rounded-full">
                 <Image
-                  src={siteConfig.images.profile}
+                  src={assetPath(siteConfig.images.profile)}
                   alt={`${siteConfig.name}, ${siteConfig.role}`}
                   width={208}
                   height={208}

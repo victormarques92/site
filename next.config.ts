@@ -4,40 +4,25 @@ import type { NextConfig } from 'next';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
-const securityHeaders = [
-  {
-    key: 'X-Content-Type-Options',
-    value: 'nosniff',
-  },
-  {
-    key: 'Referrer-Policy',
-    value: 'strict-origin-when-cross-origin',
-  },
-  {
-    key: 'X-Frame-Options',
-    value: 'DENY',
-  },
-  {
-    key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=()',
-  },
-];
+/** Repo name on GitHub — used as basePath for project Pages (user.github.io/site). */
+const repoName = 'site';
+const isGithubPages = process.env.GITHUB_PAGES === 'true';
 
 const nextConfig: NextConfig = {
+  output: 'export',
+  trailingSlash: true,
+  ...(isGithubPages
+    ? {
+        basePath: `/${repoName}`,
+        assetPrefix: `/${repoName}`,
+      }
+    : {}),
   turbopack: {
     root: projectRoot,
   },
   poweredByHeader: false,
   images: {
-    formats: ['image/avif', 'image/webp'],
-  },
-  async headers() {
-    return [
-      {
-        source: '/:path*',
-        headers: securityHeaders,
-      },
-    ];
+    unoptimized: true,
   },
 };
 

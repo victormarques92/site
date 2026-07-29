@@ -1,4 +1,5 @@
 import { siteConfig } from '@/data/site-config';
+import { assetPath } from '@/lib/paths';
 import type { Metadata } from 'next';
 
 const title = `${siteConfig.name} | ${siteConfig.role}`;
@@ -35,7 +36,7 @@ export function createSiteMetadata(): Metadata {
       type: 'website',
       images: [
         {
-          url: '/opengraph-image',
+          url: assetPath('/opengraph-image'),
           width: 1200,
           height: 630,
           alt: `${siteConfig.name} — ${siteConfig.role}`,
@@ -46,7 +47,7 @@ export function createSiteMetadata(): Metadata {
       card: 'summary_large_image',
       title,
       description: siteConfig.description,
-      images: ['/opengraph-image'],
+      images: [assetPath('/opengraph-image')],
     },
     robots: {
       index: true,
@@ -60,8 +61,8 @@ export function createSiteMetadata(): Metadata {
       },
     },
     icons: {
-      icon: [{ url: siteConfig.images.icon, type: 'image/webp' }],
-      apple: [{ url: siteConfig.images.apple }],
+      icon: [{ url: assetPath(siteConfig.images.icon), type: 'image/webp' }],
+      apple: [{ url: assetPath(siteConfig.images.apple) }],
     },
   };
 }

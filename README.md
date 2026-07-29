@@ -2,9 +2,11 @@
 
 Site profissional estático com Next.js App Router, TypeScript e Tailwind CSS.
 
+Publicação: [GitHub Pages](https://victormarques92.github.io/site/).
+
 ## Stack
 
-- Next.js (App Router, SSG)
+- Next.js (App Router, static export)
 - React 19
 - TypeScript strict
 - Tailwind CSS 3
@@ -14,8 +16,6 @@ Site profissional estático com Next.js App Router, TypeScript e Tailwind CSS.
 
 ```bash
 npm ci
-# ou: yarn install
-
 npm run dev
 ```
 
@@ -27,7 +27,6 @@ Acesse `http://localhost:3000`.
 npm run lint
 npm run typecheck
 npm run build
-npm run start
 ```
 
 Ou tudo de uma vez:
@@ -36,9 +35,24 @@ Ou tudo de uma vez:
 npm run check
 ```
 
-## Lighthouse
+Para pré-visualizar o export estático como no GitHub Pages:
 
-Avalie sempre a build de produção (`npm run build && npm run start`), não o `dev`.
+```bash
+npm run build:pages
+npm run preview
+```
+
+Acesse `http://localhost:3000/site/`.
+
+## Deploy (GitHub Pages)
+
+O workflow `.github/workflows/deploy-github-pages.yml` gera o site estático e publica automaticamente em push para `nova-versao`, `main` ou `master`.
+
+No repositório GitHub:
+
+1. **Settings → Pages → Source:** GitHub Actions
+2. Faça push da branch
+3. O site fica em `https://victormarques92.github.io/site/`
 
 ## Personalização
 
@@ -54,4 +68,4 @@ Avalie sempre a build de produção (`npm run build && npm run start`), não o `
 
 ## Renderização
 
-A página inicial é gerada estaticamente no build (SSG) e servida via CDN na Vercel. Não há dados por requisição.
+Build com `output: 'export'` (HTML/CSS/JS estáticos). No GitHub Pages, `basePath` e `assetPrefix` são `/site`.
