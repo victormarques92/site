@@ -1,9 +1,11 @@
 import { Container } from '@/components/ui/container';
 import { serviceIcons } from '@/components/ui/icons';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { services } from '@/data/services';
+import type { Dictionary } from '@/i18n';
 
-export function ServicesSection() {
+export function ServicesSection({ dict }: { dict: Dictionary }) {
+  const { services } = dict;
+
   return (
     <section
       id="servicos"
@@ -13,14 +15,14 @@ export function ServicesSection() {
       <Container>
         <SectionHeading
           id="servicos-heading"
-          eyebrow="Como posso ajudar"
-          title="Tecnologia aplicada ao que realmente importa para o seu negócio."
+          eyebrow={services.eyebrow}
+          title={services.title}
           align="split"
-          aside="Atuação flexível por projeto fechado, consultoria pontual ou parceria contínua."
+          aside={services.aside}
         />
 
         <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {services.map(service => {
+          {services.items.map(service => {
             const Icon = serviceIcons[service.icon];
 
             return (

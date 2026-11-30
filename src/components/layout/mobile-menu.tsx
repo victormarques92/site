@@ -1,6 +1,6 @@
 'use client';
 
-import { navigation } from '@/data/navigation';
+import type { NavItem } from '@/i18n/types';
 import { Menu, X } from 'lucide-react';
 import {
   useCallback,
@@ -11,7 +11,21 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 
-export function MobileMenu() {
+type MobileMenuProps = {
+  items: readonly NavItem[];
+  cta: string;
+  navLabel: string;
+  openLabel: string;
+  closeLabel: string;
+};
+
+export function MobileMenu({
+  items,
+  cta,
+  navLabel,
+  openLabel,
+  closeLabel,
+}: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -57,24 +71,24 @@ export function MobileMenu() {
         onKeyDown={onButtonKeyDown}
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+        aria-label={open ? closeLabel : openLabel}
       >
         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
       </button>
 
       <nav
         id={menuId}
-        className="border-line absolute inset-x-0 top-full border-t bg-ink/98 px-5 py-6 shadow-lg"
-        aria-label="Menu mobile"
+        className="bg-ink/98 absolute inset-x-0 top-full border-t border-line px-5 py-6 shadow-lg"
+        aria-label={navLabel}
         hidden={!open}
       >
         <ul className="flex flex-col">
-          {navigation.map(({ id, label }, index) => (
+          {items.map(({ id, label }, index) => (
             <li key={id}>
               <a
                 ref={index === 0 ? firstLinkRef : undefined}
                 href={`#${id}`}
-                className="border-line focus-ring block w-full border-b py-4 text-left text-zinc-200"
+                className="focus-ring block w-full border-b border-line py-4 text-left text-zinc-200"
                 onClick={close}
               >
                 {label}
@@ -87,7 +101,7 @@ export function MobileMenu() {
               className="focus-ring mt-4 inline-flex rounded-full bg-orange-500 px-5 py-3 text-sm font-semibold text-black transition hover:bg-orange-400"
               onClick={close}
             >
-              Solicitar orçamento
+              {cta}
             </a>
           </li>
         </ul>

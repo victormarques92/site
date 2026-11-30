@@ -1,24 +1,26 @@
 import { Container } from '@/components/ui/container';
 import { SectionHeading } from '@/components/ui/section-heading';
-import { projects } from '@/data/projects';
+import type { Dictionary } from '@/i18n';
 
-export function ResultsSection() {
+export function ResultsSection({ dict }: { dict: Dictionary }) {
+  const { results } = dict;
+
   return (
     <section
       id="resultados"
-      className="section-space border-line border-y bg-[#0c0c0c]"
+      className="section-space border-y border-line bg-[#0c0c0c]"
       aria-labelledby="resultados-heading"
     >
       <Container>
         <SectionHeading
           id="resultados-heading"
-          eyebrow="Projetos e impacto"
-          title="Cases apresentados pelo problema, solução e resultado."
-          description="Parte do meu trabalho é confidencial. Por isso, alguns cases são anonimizados, preservando clientes e regras de negócio sem esconder minha contribuição."
+          eyebrow={results.eyebrow}
+          title={results.title}
+          description={results.description}
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {projects.map(project => (
+          {results.items.map(project => (
             <article key={project.id} className="card flex flex-col p-7">
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-orange-400">
                 {project.tag}
@@ -27,9 +29,9 @@ export function ResultsSection() {
               <p className="mt-4 text-sm leading-6 text-zinc-300">
                 {project.text}
               </p>
-              <div className="border-line my-7 border-y py-5">
+              <div className="my-7 border-y border-line py-5">
                 <p className="text-xs uppercase tracking-wider text-zinc-400">
-                  Resultado
+                  {results.resultLabel}
                 </p>
                 <p className="mt-2 font-medium text-orange-300">
                   {project.result}

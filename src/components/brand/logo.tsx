@@ -2,9 +2,13 @@ import { useId } from 'react';
 
 type LogoProps = {
   className?: string;
+  label?: string;
 };
 
-export function Logo({ className = 'h-11 w-11' }: LogoProps) {
+export function Logo({
+  className = 'h-11 w-11',
+  label = 'Logo Victor Marques',
+}: LogoProps) {
   const reactId = useId();
   const gradientId = `vm-logo-gradient-${reactId.replace(/:/g, '')}`;
 
@@ -14,7 +18,7 @@ export function Logo({ className = 'h-11 w-11' }: LogoProps) {
       viewBox="0 0 120 120"
       fill="none"
       role="img"
-      aria-label="Logo Victor Marques"
+      aria-label={label}
     >
       <defs>
         <linearGradient

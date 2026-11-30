@@ -1,53 +1,46 @@
 import { siteConfig } from '@/data/site-config';
+import { getDictionary, type Locale } from '@/i18n';
+import { localeSettings, otherLocale } from '@/i18n/config';
 import { assetPath } from '@/lib/paths';
 import type { Metadata } from 'next';
 
-const title = `${siteConfig.name} | ${siteConfig.role}`;
+export function createSiteMetadata(locale: Locale): Metadata {
+  const dict = getDictionary(locale);
+  const { path, ogLocale } = localeSettings[locale];
+  const { title, description } = dict.meta;
 
-export function createSiteMetadata(): Metadata {
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
       default: title,
       template: `%s | ${siteConfig.name}`,
     },
-    description: siteConfig.description,
+    description,
     applicationName: siteConfig.name,
     authors: [{ name: siteConfig.name, url: siteConfig.url }],
     creator: siteConfig.name,
-    keywords: [
-      'desenvolvedor frontend',
-      'Next.js',
-      'React',
-      'TypeScript',
-      'consultoria frontend',
-      'Victor Marques',
-      'desenvolvimento web',
-    ],
+    keywords: [...dict.meta.keywords],
     alternates: {
-      canonical: '/',
+      canonical: path,
+      languages: {
+        'pt-BR': localeSettings.pt.path,
+        en: localeSettings.en.path,
+        'x-default': localeSettings.pt.path,
+      },
     },
     openGraph: {
       title,
-      description: siteConfig.description,
-      url: '/',
+      description,
+      url: path,
       siteName: siteConfig.name,
-      locale: siteConfig.locale,
+      locale: ogLocale,
+      alternateLocale: [localeSettings[otherLocale(locale)].ogLocale],
       type: 'website',
-      images: [
-        {
-          url: assetPath('/opengraph-image'),
-          width: 1200,
-          height: 630,
-          alt: `${siteConfig.name} — ${siteConfig.role}`,
-        },
-      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
-      description: siteConfig.description,
-      images: [assetPath('/opengraph-image')],
+      description,
     },
     robots: {
       index: true,

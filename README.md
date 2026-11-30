@@ -58,13 +58,18 @@ No repositório GitHub:
 
 | O quê | Onde |
 | --- | --- |
-| Nome, domínio, WhatsApp, redes | `src/data/site-config.ts` |
-| Navegação | `src/data/navigation.ts` |
-| Serviços | `src/data/services.ts` |
-| Cases | `src/data/projects.ts` |
-| Destaques / stats | `src/data/content.ts` |
+| Nome, domínio, WhatsApp, redes, caminhos dos CVs | `src/data/site-config.ts` |
+| Textos em português (nav, seções, cases, metadados) | `src/i18n/pt.ts` |
+| Textos em inglês | `src/i18n/en.ts` |
 | Foto | `public/profile.webp` |
-| Currículo | `public/curriculo-victor-marques.pdf` |
+| Currículo PT / EN | `public/curriculo-victor-marques.pdf` / `public/resume-victor-marques-en.pdf` |
+
+## Idiomas
+
+- Português: `/` — rota em `src/app/(pt)`
+- Inglês: `/en/` — rota em `src/app/(en)/en`
+
+Cada idioma tem o próprio root layout (para o `<html lang>` correto), metadados com `hreflang` e imagem Open Graph. As duas páginas usam o mesmo componente `src/components/site-page.tsx`; só muda o dicionário.
 
 ## Renderização
 

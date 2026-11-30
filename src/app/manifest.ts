@@ -1,4 +1,5 @@
 import { siteConfig } from '@/data/site-config';
+import { pt } from '@/i18n/pt';
 import { assetPath, basePath } from '@/lib/paths';
 import type { MetadataRoute } from 'next';
 
@@ -8,12 +9,12 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.name,
     short_name: siteConfig.shortName,
-    description: siteConfig.description,
+    description: pt.meta.description,
     start_url: `${basePath}/`,
     display: 'standalone',
     background_color: '#090909',
     theme_color: '#090909',
-    lang: siteConfig.language,
+    lang: 'pt-BR',
     icons: [
       {
         src: assetPath(siteConfig.images.icon),

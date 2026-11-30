@@ -1,7 +1,7 @@
-export function SkipLink() {
+export function SkipLink({ label }: { label: string }) {
   return (
     <a href="#conteudo-principal" className="skip-link">
-      Ir para o conteúdo principal
+      {label}
     </a>
   );
 }
